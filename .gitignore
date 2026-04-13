@@ -1,0 +1,25 @@
+# Large model artifacts — regenerable from scripts/start_long_run.sh
+*.pt
+*.bin
+*.safetensors
+ckpt/
+out-*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Ad-hoc scratch
+/tmp/
+*.tmp
+scratch/

@@ -1,0 +1,15 @@
+Overriding: seed = 1337
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 50
+Overriding: eval_interval = 25
+Overriding: log_interval = 5
+Overriding: compile = False
+Overriding: wandb_log = False
+Overriding: batch_size = 8
+Overriding: learning_rate = 0.0001
+Overriding: out_dir = out-exp-3.4b-lr1e-4
+tokens per iteration will be: 8,192
+Traceback (most recent call last):
+  File "/workspace/nanoGPT/train.py", line 214, in <module>
+    raise FileExistsError(
+FileExistsError: init_from='scratch' but checkpoint(s) already exist in out-exp-3.4b-lr1e-4: ['out-exp-3.4b-lr1e-4/ckpt.pt', 'out-exp-3.4b-lr1e-4/ckpt_prev.pt', 'out-exp-3.4b-lr1e-4/ckpt_best.pt']. Use --init_from=resume to continue training, --force_scratch=True to overwrite, or delete out-exp-3.4b-lr1e-4/ to start fresh. Refusing to clobber existing training progress.

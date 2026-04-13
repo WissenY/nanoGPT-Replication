@@ -1,0 +1,136 @@
+# GPT-2 124M Replication
+
+Replication of GPT-2 124M on OpenWebText, following the nanoGPT approach. Trained
+on a single-GPU cloud instance (RTX 6000 Ada / H100) for 100K iterations and
+evaluated against the published GPT-2 124M baseline.
+
+## Results
+
+| Metric                    | Ours (100K iter) | GPT-2 124M (~600K iter) |
+|---------------------------|:---:|:---:|
+| Validation loss           | **3.126** | 2.850 |
+| Perplexity                | **22.77** | 17.29 |
+| Fraction of GPT-2 budget  | ~17 %     | 100 % |
+
+Figure 5 (`figures/fig_5_final_eval.png`) shows the full training trajectory
+from iter 8K to 100K.
+
+## Repository layout
+
+```
+gpt2-replication/
+├── scripts/           # experiment automation — run on the GPU pod
+│   ├── preflight.sh           sanity checks on the cloud instance
+│   ├── prepare_data.sh        tokenize OpenWebText and smoke-test
+│   ├── bench_gpu.sh           GPU micro-benchmark
+│   ├── exp_gpu_vs_cpu.sh      §3.1 device ablation
+│   ├── exp_nice_numbers.sh    §3.2 vocab padding to 50304
+│   ├── exp_flash_attention.sh §3.3 flash vs manual attention
+│   ├── exp_batch_sizes.sh     §3.4 batch-size and learning-rate sweeps
+│   ├── exp_precision.sh       §3.5 fp32 vs bf16
+│   ├── exp_lr_scheduler.sh    §3.6 constant vs cosine LR
+│   ├── exp_initialization.sh  §3.7 weight-init schemes
+│   ├── exp_optimize_with_ai.sh §4   cumulative optimization stack
+│   ├── start_long_run.sh      §5  100K-iter training
+│   └── evaluate.sh            §5  final perplexity on val set
+├── analysis/
+│   └── make_figures.py        parses logs/ → figures/ (academic styling)
+├── logs/              # captured training output (text)
+│   ├── exp_3.*.log             per-experiment stdout from /tmp/
+│   ├── exp_4_*.log
+│   ├── exp_5_eval.log
+│   ├── long_run.log            full 100K-iter long-run log
+│   └── ai_opt.log, bench_gpu.log, preflight.log, prepare_data.log
+└── figures/           # generated plots (300 DPI)
+    ├── fig_3.*.png
+    ├── fig_4_optimization_stack.png
+    ├── fig_5_final_eval.png
+    └── fig_bonus_mfu_summary.png
+```
+
+## Reproducing
+
+### 1. Provision a cloud GPU
+
+Any RunPod / vast.ai instance with ≥24 GB VRAM works. The long run was captured
+on an 80 GB H100; Section-3 ablations ran on an RTX 6000 Ada (48 GB). nanoGPT
+must be cloned into `/workspace/nanoGPT`:
+
+```
+git clone https://github.com/karpathy/nanoGPT /workspace/nanoGPT
+```
+
+### 2. Upload the scripts and run the pipeline
+
+```
+scp scripts/*.sh root@<pod>:/workspace/scripts/
+ssh root@<pod>
+cd /workspace
+bash scripts/preflight.sh
+bash scripts/prepare_data.sh
+bash scripts/bench_gpu.sh
+
+# Section 3 ablations (~15 min total)
+bash scripts/exp_gpu_vs_cpu.sh
+bash scripts/exp_nice_numbers.sh
+bash scripts/exp_flash_attention.sh
+bash scripts/exp_batch_sizes.sh
+bash scripts/exp_precision.sh
+bash scripts/exp_lr_scheduler.sh
+bash scripts/exp_initialization.sh
+
+# Section 4 optimization stack (~10 min)
+bash scripts/exp_optimize_with_ai.sh
+
+# Section 5 long run — inside tmux (~6-10 hours depending on GPU)
+tmux new -s training
+bash scripts/start_long_run.sh 2>&1 | tee /workspace/long_run.log
+# detach: Ctrl+B D
+
+# Section 5 evaluation
+bash scripts/evaluate.sh out-gpt2-final
+```
+
+### 3. Download logs and generate figures
+
+```
+scp 'root@<pod>:/tmp/exp_*.log'     logs/
+scp 'root@<pod>:/workspace/*.log'   logs/
+python3 analysis/make_figures.py
+```
+
+Outputs land in `figures/`.
+
+## What each figure shows
+
+| Figure | Source logs | Shows |
+|---|---|---|
+| 3.1 | `exp_3.1_{cpu,gpu}.log` | GPU delivers ~556× speedup over CPU |
+| 3.2 | `exp_3.2_{bad,nice}.log` | Padding vocab 50257→50304 gives 1.85× speedup |
+| 3.3 | `exp_3.3_{manual,flash}.log` | FlashAttention 2.53× faster, +42 pp MFU |
+| 3.4a | `exp_3.4a_bs*.log` | Throughput peaks at batch size 48 |
+| 3.4b | `exp_3.4b_lr*.log` | Learning-rate sensitivity curve |
+| 3.5 | `exp_3.5_{fp32,bf16}.log` | bf16 2.22× faster, +39 pp MFU |
+| 3.6 | `exp_3.6_{constant,cosine}.log` | Cosine decay ends 0.21 lower |
+| 3.7 | `exp_3.7_{default,xavier,large}.log` | σ=1.0 init diverges |
+| 4 | `exp_4_*.log` | Cumulative 1.26× speedup, final 92% MFU |
+| 5 | `long_run.log` | Full training trajectory, val 3.126 / ppl 22.77 |
+| Bonus | all of the above | MFU across all ablations |
+
+## Dependencies
+
+- Python 3.10+
+- `matplotlib`, `numpy` (for `analysis/make_figures.py`)
+- nanoGPT at `/workspace/nanoGPT` on the training pod
+- tmux on the pod (for long-running jobs that survive SSH disconnects)
+
+## Notes and limitations
+
+- The long-run log starts at iter 8,005 because training was resumed from an
+  intermediate checkpoint; the 0 → 8K portion isn't captured in `long_run.log`.
+- nanoGPT's MFU calculation assumes fp32 peak. With bf16 + TF32 + max-autotune
+  enabled, measured MFU can exceed 100 % in absolute terms (114 % in the long
+  run). Numbers reported here are as-logged.
+- Checkpoints (`ckpt.pt`, `ckpt_best.pt`, `ckpt_prev.pt`, ~1.4 GB each) are
+  excluded via `.gitignore`. The final `ckpt_best.pt` can be regenerated by
+  re-running `scripts/start_long_run.sh` on any ≥40 GB GPU.

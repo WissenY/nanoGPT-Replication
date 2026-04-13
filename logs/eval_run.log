@@ -1,0 +1,39 @@
+============================================
+  Section 5: Model Evaluation
+  Checkpoint dir: out-gpt2-final
+============================================
+
+--- Evaluating on OpenWebText validation set ---
+/workspace/nanoGPT/train.py:261: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(candidate, map_location=device)
+/workspace/nanoGPT/train.py:321: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding: init_from = resume
+Overriding: out_dir = out-gpt2-final
+Overriding: eval_only = True
+Overriding: eval_iters = 200
+Overriding: eval_interval = 1
+Overriding: compile = False
+Overriding: always_save_checkpoint = False
+Overriding: wandb_log = False
+tokens per iteration will be: 491,520
+Resuming training from out-gpt2-final
+number of parameters: 123.59M
+Restored RNG state from checkpoint (iter 116000)
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+Resumed prefetched batch from checkpoint (shape torch.Size([12, 1024]))
+step 116000: train loss 3.0721, val loss 3.0730
+new best val loss 3.0730 — saving out-gpt2-final/ckpt_best.pt
+
+--- Computing Perplexity ---
+
+=== Final Results ===
+Validation Loss: 3.0730
+Perplexity:      21.61
+
+Reference: GPT-2 124M baseline is ~2.85 val loss (~17.3 perplexity)
+Good result for a partial training run.
+
+Take a screenshot of this output for Section 5.

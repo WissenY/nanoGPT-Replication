@@ -1,0 +1,27 @@
+/workspace/nanoGPT/train.py:309: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding: device = cpu
+Overriding: seed = 1337
+Overriding: batch_size = 4
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 5
+Overriding: eval_interval = 9999
+Overriding: eval_iters = 1
+Overriding: log_interval = 1
+Overriding: compile = False
+Overriding: wandb_log = False
+Overriding: out_dir = out-exp-3.1
+tokens per iteration will be: 4,096
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: False
+step 0: train loss 10.9774, val loss 10.9837
+iter 0: loss 10.9906, time 30623.48ms, mfu -100.00%
+iter 1: loss 10.9799, time 11087.14ms, mfu -100.00%
+iter 2: loss 10.9579, time 9501.67ms, mfu -100.00%
+iter 3: loss 10.8978, time 13804.15ms, mfu -100.00%
+iter 4: loss 10.8251, time 15001.48ms, mfu -100.00%
+iter 5: loss 10.7775, time 9011.40ms, mfu 0.12%

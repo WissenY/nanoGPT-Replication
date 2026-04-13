@@ -1,0 +1,46 @@
+/workspace/nanoGPT/train.py:309: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding: seed = 1337
+Overriding: batch_size = 8
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 200
+Overriding: eval_interval = 100
+Overriding: log_interval = 10
+Overriding: wandb_log = False
+Overriding: compile = False
+Overriding: out_dir = out-exp-4-baseline
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+step 0: train loss 10.9887, val loss 10.9915
+iter 0: loss 10.9840, time 5101.14ms, mfu -100.00%
+iter 10: loss 10.3966, time 30.75ms, mfu 72.98%
+iter 20: loss 9.9684, time 29.55ms, mfu 73.28%
+iter 30: loss 9.5521, time 30.47ms, mfu 73.32%
+iter 40: loss 9.4251, time 29.42ms, mfu 73.61%
+iter 50: loss 9.1958, time 29.37ms, mfu 73.89%
+iter 60: loss 8.9421, time 28.76ms, mfu 74.31%
+iter 70: loss 9.0734, time 28.48ms, mfu 74.76%
+iter 80: loss 8.6734, time 29.69ms, mfu 74.84%
+iter 90: loss 8.2239, time 30.11ms, mfu 74.81%
+step 100: train loss 8.2961, val loss 8.2933
+saving latest checkpoint to out-exp-4-baseline/ckpt.pt
+new best val loss 8.2933 — saving out-exp-4-baseline/ckpt_best.pt
+iter 100: loss 8.3128, time 10906.79ms, mfu 67.35%
+iter 110: loss 8.0499, time 20.41ms, mfu 71.61%
+iter 120: loss 7.8007, time 29.35ms, mfu 72.10%
+iter 130: loss 7.6987, time 30.65ms, mfu 72.21%
+iter 140: loss 7.5620, time 29.81ms, mfu 72.52%
+iter 150: loss 7.4629, time 29.99ms, mfu 72.75%
+iter 160: loss 7.0685, time 29.68ms, mfu 73.04%
+iter 170: loss 7.2662, time 29.62ms, mfu 73.31%
+iter 180: loss 7.3391, time 30.50ms, mfu 73.34%
+iter 190: loss 7.2456, time 29.53ms, mfu 73.61%
+step 200: train loss 7.0445, val loss 7.0462
+saving latest checkpoint to out-exp-4-baseline/ckpt.pt
+new best val loss 7.0462 — saving out-exp-4-baseline/ckpt_best.pt
+iter 200: loss 7.2104, time 10902.98ms, mfu 66.27%

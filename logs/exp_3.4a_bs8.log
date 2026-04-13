@@ -1,0 +1,37 @@
+/workspace/nanoGPT/train.py:309: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding: seed = 1337
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 50
+Overriding: eval_interval = 25
+Overriding: log_interval = 5
+Overriding: compile = False
+Overriding: wandb_log = False
+Overriding: learning_rate = 0.0006
+Overriding: batch_size = 8
+Overriding: out_dir = out-exp-3.4a-bs8
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+step 0: train loss 10.9887, val loss 10.9915
+iter 0: loss 10.9840, time 5140.89ms, mfu -100.00%
+iter 5: loss 10.7695, time 30.09ms, mfu 74.59%
+iter 10: loss 10.3965, time 29.57ms, mfu 74.72%
+iter 15: loss 10.0468, time 29.96ms, mfu 74.74%
+iter 20: loss 9.9682, time 29.26ms, mfu 74.94%
+step 25: train loss 9.6575, val loss 9.6575
+saving latest checkpoint to out-exp-3.4a-bs8/ckpt.pt
+new best val loss 9.6575 — saving out-exp-3.4a-bs8/ckpt_best.pt
+iter 25: loss 9.6406, time 10470.14ms, mfu 67.46%
+iter 30: loss 9.5228, time 42.88ms, mfu 65.95%
+iter 35: loss 9.5083, time 48.59ms, mfu 63.97%
+iter 40: loss 9.4533, time 45.64ms, mfu 62.49%
+iter 45: loss 9.2219, time 53.15ms, mfu 60.47%
+step 50: train loss 9.1836, val loss 9.1850
+saving latest checkpoint to out-exp-3.4a-bs8/ckpt.pt
+new best val loss 9.1850 — saving out-exp-3.4a-bs8/ckpt_best.pt
+iter 50: loss 9.4348, time 10518.28ms, mfu 54.44%

@@ -1,0 +1,227 @@
+/workspace/nanoGPT/train.py:310: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+AUTOTUNE mm(8192x768, 768x3072)
+  mm 0.0614 ms 100.0%
+  triton_mm_55 0.0774 ms 79.3%
+  triton_mm_56 0.0851 ms 72.1%
+  triton_mm_54 0.0852 ms 72.0%
+  triton_mm_49 0.1003 ms 61.2%
+  triton_mm_50 0.1047 ms 58.6%
+  triton_mm_53 0.1140 ms 53.8%
+  triton_mm_48 0.1151 ms 53.3%
+  triton_mm_47 0.1151 ms 53.3%
+  triton_mm_52 0.1164 ms 52.7%
+SingleProcess AUTOTUNE benchmarking takes 2.6271 seconds and 12.0130 seconds precompiling
+AUTOTUNE mm(8192x768, 768x2304)
+  mm 0.0540 ms 100.0%
+  triton_mm_17 0.0625 ms 86.4%
+  triton_mm_16 0.0655 ms 82.5%
+  triton_mm_18 0.0661 ms 81.6%
+  triton_mm_11 0.0757 ms 71.3%
+  triton_mm_12 0.0821 ms 65.7%
+  triton_mm_10 0.0882 ms 61.2%
+  triton_mm_9 0.0882 ms 61.2%
+  triton_mm_13 0.0890 ms 60.6%
+  triton_mm_14 0.0891 ms 60.6%
+SingleProcess AUTOTUNE benchmarking takes 2.4092 seconds and 0.0038 seconds precompiling
+AUTOTUNE mm(8192x768, 768x768)
+  mm 0.0252 ms 100.0%
+  triton_mm_35 0.0266 ms 94.9%
+  triton_mm_30 0.0268 ms 94.1%
+  triton_mm_37 0.0273 ms 92.3%
+  triton_mm_36 0.0274 ms 92.1%
+  triton_mm_31 0.0344 ms 73.2%
+  triton_mm_29 0.0345 ms 73.0%
+  triton_mm_33 0.0349 ms 72.2%
+  triton_mm_26 0.0350 ms 72.0%
+  triton_mm_28 0.0407 ms 61.9%
+SingleProcess AUTOTUNE benchmarking takes 2.3201 seconds and 0.0037 seconds precompiling
+AUTOTUNE mm(8192x3072, 3072x768)
+  mm 0.0723 ms 100.0%
+  triton_mm_75 0.0739 ms 97.8%
+  triton_mm_74 0.0781 ms 92.5%
+  triton_mm_68 0.0854 ms 84.7%
+  triton_mm_73 0.0861 ms 83.9%
+  triton_mm_69 0.0971 ms 74.4%
+  triton_mm_67 0.1196 ms 60.4%
+  triton_mm_71 0.1215 ms 59.5%
+  triton_mm_65 0.1327 ms 54.5%
+  triton_mm_64 0.1343 ms 53.8%
+SingleProcess AUTOTUNE benchmarking takes 2.4312 seconds and 0.0031 seconds precompiling
+AUTOTUNE mm(8192x768, 768x50304)
+  mm 0.8988 ms 100.0%
+  triton_mm_929 1.2490 ms 72.0%
+  triton_mm_928 1.3628 ms 65.9%
+  triton_mm_930 1.4037 ms 64.0%
+  triton_mm_923 1.7591 ms 51.1%
+  triton_mm_924 1.8545 ms 48.5%
+  triton_mm_926 1.9312 ms 46.5%
+  triton_mm_921 1.9619 ms 45.8%
+  triton_mm_925 1.9888 ms 45.2%
+  triton_mm_922 2.0626 ms 43.6%
+SingleProcess AUTOTUNE benchmarking takes 2.8229 seconds and 0.0031 seconds precompiling
+AUTOTUNE mm(50304x8192, 8192x768)
+  mm 0.8516 ms 100.0%
+  triton_mm_1878 1.0691 ms 79.7%
+  triton_mm_1880 1.1196 ms 76.1%
+  triton_mm_1879 1.1279 ms 75.5%
+  triton_mm_1874 1.3542 ms 62.9%
+  triton_mm_1873 1.5887 ms 53.6%
+  triton_mm_1871 1.6025 ms 53.1%
+  triton_mm_1877 1.6559 ms 51.4%
+  triton_mm_1872 1.7288 ms 49.3%
+  triton_mm_1875 1.7361 ms 49.1%
+SingleProcess AUTOTUNE benchmarking takes 2.7691 seconds and 0.0070 seconds precompiling
+AUTOTUNE mm(8192x768, 768x3072)
+  mm 0.0618 ms 100.0%
+  triton_mm_1935 0.0794 ms 77.8%
+  triton_mm_1936 0.0819 ms 75.4%
+  triton_mm_1930 0.1001 ms 61.7%
+  triton_mm_1937 0.1004 ms 61.5%
+  triton_mm_1928 0.1032 ms 59.9%
+  triton_mm_1929 0.1084 ms 57.0%
+  triton_mm_1931 0.1089 ms 56.7%
+  triton_mm_1934 0.1109 ms 55.7%
+  triton_mm_1932 0.1117 ms 55.3%
+SingleProcess AUTOTUNE benchmarking takes 2.4313 seconds and 0.0036 seconds precompiling
+AUTOTUNE mm(768x8192, 8192x3072)
+  triton_mm_1911 0.0773 ms 100.0%
+  mm 0.0786 ms 98.4%
+  triton_mm_1917 0.0855 ms 90.5%
+  triton_mm_1912 0.0958 ms 80.7%
+  triton_mm_1914 0.0973 ms 79.4%
+  triton_mm_1918 0.0994 ms 77.8%
+  triton_mm_1910 0.1001 ms 77.3%
+  triton_mm_1909 0.1069 ms 72.3%
+  triton_mm_1916 0.1082 ms 71.4%
+  triton_mm_1913 0.1131 ms 68.4%
+SingleProcess AUTOTUNE benchmarking takes 2.4338 seconds and 0.0033 seconds precompiling
+AUTOTUNE mm(3072x8192, 8192x768)
+  triton_mm_1949 0.0798 ms 100.0%
+  triton_mm_1955 0.0840 ms 94.9%
+  mm 0.0875 ms 91.2%
+  triton_mm_1950 0.0959 ms 83.2%
+  triton_mm_1952 0.0973 ms 82.0%
+  triton_mm_1956 0.1006 ms 79.3%
+  triton_mm_1948 0.1011 ms 78.9%
+  triton_mm_1947 0.1026 ms 77.8%
+  triton_mm_1954 0.1042 ms 76.6%
+  triton_mm_1951 0.1042 ms 76.5%
+SingleProcess AUTOTUNE benchmarking takes 2.4380 seconds and 0.0036 seconds precompiling
+AUTOTUNE mm(2304x8192, 8192x768)
+  mm 0.0497 ms 100.0%
+  triton_mm_2032 0.0512 ms 97.1%
+  triton_mm_2026 0.0671 ms 74.1%
+  triton_mm_2025 0.0683 ms 72.9%
+  triton_mm_2031 0.0693 ms 71.7%
+  triton_mm_2028 0.0787 ms 63.2%
+  triton_mm_2024 0.0794 ms 62.6%
+  triton_mm_2022 0.0949 ms 52.4%
+  triton_mm_2021 0.0963 ms 51.6%
+  triton_mm_2023 0.0997 ms 49.9%
+SingleProcess AUTOTUNE benchmarking takes 2.4174 seconds and 0.0037 seconds precompiling
+AUTOTUNE mm(768x8192, 8192x768)
+  mm 0.0324 ms 100.0%
+  triton_mm_1988 0.0331 ms 97.8%
+  triton_mm_1984 0.0458 ms 70.8%
+  triton_mm_1994 0.0471 ms 68.7%
+  triton_mm_1980 0.0605 ms 53.5%
+  triton_mm_1987 0.0610 ms 53.1%
+  triton_mm_1983 0.0621 ms 52.2%
+  triton_mm_1993 0.0655 ms 49.5%
+  triton_mm_1986 0.0708 ms 45.7%
+  triton_mm_1990 0.0710 ms 45.6%
+SingleProcess AUTOTUNE benchmarking takes 2.3498 seconds and 0.0042 seconds precompiling
+AUTOTUNE mm(8192x50304, 50304x768)
+  mm 0.9285 ms 100.0%
+  triton_mm_1899 1.0991 ms 84.5%
+  triton_mm_1893 1.2532 ms 74.1%
+  triton_mm_1897 1.3256 ms 70.0%
+  triton_mm_1898 1.3302 ms 69.8%
+  triton_mm_1892 1.6749 ms 55.4%
+  triton_mm_1891 1.8483 ms 50.2%
+  triton_mm_1889 1.9008 ms 48.8%
+  triton_mm_1890 2.1623 ms 42.9%
+  triton_mm_1895 2.1792 ms 42.6%
+SingleProcess AUTOTUNE benchmarking takes 2.7728 seconds and 0.0033 seconds precompiling
+AUTOTUNE mm(8192x3072, 3072x768)
+  triton_mm_1973 0.0701 ms 100.0%
+  triton_mm_1975 0.0728 ms 96.4%
+  mm 0.0728 ms 96.3%
+  triton_mm_1974 0.0779 ms 90.0%
+  triton_mm_1968 0.0817 ms 85.8%
+  triton_mm_1969 0.0911 ms 77.0%
+  triton_mm_1967 0.1020 ms 68.8%
+  triton_mm_1966 0.1125 ms 62.4%
+  triton_mm_1971 0.1147 ms 61.2%
+  triton_mm_1970 0.1238 ms 56.7%
+SingleProcess AUTOTUNE benchmarking takes 2.4344 seconds and 0.0034 seconds precompiling
+AUTOTUNE mm(8192x768, 768x768)
+  triton_mm_2011 0.0253 ms 100.0%
+  mm 0.0254 ms 99.6%
+  triton_mm_2006 0.0276 ms 91.6%
+  triton_mm_2012 0.0303 ms 83.5%
+  triton_mm_2005 0.0304 ms 83.2%
+  triton_mm_2013 0.0310 ms 81.5%
+  triton_mm_2009 0.0326 ms 77.6%
+  triton_mm_2004 0.0334 ms 75.7%
+  triton_mm_2007 0.0340 ms 74.3%
+  triton_mm_2002 0.0341 ms 74.0%
+SingleProcess AUTOTUNE benchmarking takes 2.3481 seconds and 0.0039 seconds precompiling
+AUTOTUNE mm(8192x2304, 2304x768)
+  triton_mm_2049 0.0543 ms 100.0%
+  mm 0.0567 ms 95.7%
+  triton_mm_2051 0.0577 ms 94.1%
+  triton_mm_2050 0.0604 ms 89.8%
+  triton_mm_2044 0.0615 ms 88.3%
+  triton_mm_2045 0.0725 ms 74.9%
+  triton_mm_2043 0.0750 ms 72.4%
+  triton_mm_2042 0.0811 ms 66.9%
+  triton_mm_2047 0.0849 ms 63.9%
+  triton_mm_2040 0.0864 ms 62.8%
+SingleProcess AUTOTUNE benchmarking takes 2.4133 seconds and 0.0033 seconds precompiling
+Overriding: seed = 1337
+Overriding: batch_size = 8
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 200
+Overriding: eval_interval = 100
+Overriding: log_interval = 10
+Overriding: wandb_log = False
+Overriding: compile = True
+Overriding: out_dir = out-exp-4-autotune
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+compiling the model... (takes a ~minute)
+step 0: train loss 10.9887, val loss 10.9915
+iter 0: loss 10.9838, time 226432.29ms, mfu -100.00%
+iter 10: loss 10.3967, time 22.97ms, mfu 97.71%
+iter 20: loss 9.9692, time 24.08ms, mfu 97.26%
+iter 30: loss 9.5513, time 24.63ms, mfu 96.65%
+iter 40: loss 9.4269, time 23.47ms, mfu 96.54%
+iter 50: loss 9.1952, time 23.45ms, mfu 96.46%
+iter 60: loss 8.9426, time 23.10ms, mfu 96.53%
+iter 70: loss 9.0739, time 24.44ms, mfu 96.06%
+iter 80: loss 8.6737, time 22.24ms, mfu 96.54%
+iter 90: loss 8.2240, time 22.78ms, mfu 96.74%
+step 100: train loss 8.2961, val loss 8.2933
+saving latest checkpoint to out-exp-4-autotune/ckpt.pt
+new best val loss 8.2933 — saving out-exp-4-autotune/ckpt_best.pt
+iter 100: loss 8.3130, time 8999.22ms, mfu 87.09%
+iter 110: loss 8.0501, time 23.81ms, mfu 87.81%
+iter 120: loss 7.8008, time 23.29ms, mfu 88.66%
+iter 130: loss 7.6988, time 23.16ms, mfu 89.49%
+iter 140: loss 7.5618, time 23.79ms, mfu 89.97%
+iter 150: loss 7.4630, time 23.19ms, mfu 90.65%
+iter 160: loss 7.0685, time 24.74ms, mfu 90.66%
+iter 170: loss 7.2660, time 21.85ms, mfu 91.86%
+iter 180: loss 7.3393, time 23.93ms, mfu 92.06%
+iter 190: loss 7.2455, time 24.04ms, mfu 92.19%
+step 200: train loss 7.0445, val loss 7.0462
+saving latest checkpoint to out-exp-4-autotune/ckpt.pt
+new best val loss 7.0462 — saving out-exp-4-autotune/ckpt_best.pt
+iter 200: loss 7.2105, time 8585.70ms, mfu 83.00%

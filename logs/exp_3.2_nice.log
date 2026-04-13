@@ -1,0 +1,40 @@
+/workspace/nanoGPT/train.py:309: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding config with /tmp/config_vocab_50304.py:
+# Override vocab_size to nice number (multiple of 64)
+vocab_size = 50304
+
+Overriding: seed = 1337
+Overriding: batch_size = 8
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 100
+Overriding: eval_interval = 50
+Overriding: log_interval = 10
+Overriding: compile = False
+Overriding: wandb_log = False
+Overriding: out_dir = out-exp-3.2-nice
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+using vocab_size override = 50304
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+step 0: train loss 10.9887, val loss 10.9915
+iter 0: loss 10.9840, time 5047.99ms, mfu -100.00%
+iter 10: loss 10.3968, time 29.67ms, mfu 75.64%
+iter 20: loss 9.9684, time 28.50ms, mfu 75.95%
+iter 30: loss 9.5520, time 29.33ms, mfu 76.01%
+iter 40: loss 9.4250, time 29.45ms, mfu 76.03%
+step 50: train loss 9.1913, val loss 9.2059
+saving latest checkpoint to out-exp-3.2-nice/ckpt.pt
+new best val loss 9.2059 — saving out-exp-3.2-nice/ckpt_best.pt
+iter 50: loss 9.1958, time 10738.59ms, mfu 68.45%
+iter 60: loss 9.1101, time 28.75ms, mfu 69.41%
+iter 70: loss 8.8184, time 30.57ms, mfu 69.81%
+iter 80: loss 8.6790, time 31.01ms, mfu 70.07%
+iter 90: loss 8.2617, time 30.04ms, mfu 70.53%
+step 100: train loss 8.2769, val loss 8.2683
+saving latest checkpoint to out-exp-3.2-nice/ckpt.pt
+new best val loss 8.2683 — saving out-exp-3.2-nice/ckpt_best.pt
+iter 100: loss 8.0882, time 11162.77ms, mfu 63.50%

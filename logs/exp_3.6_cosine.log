@@ -1,0 +1,60 @@
+/workspace/nanoGPT/train.py:309: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+Overriding: seed = 1337
+Overriding: batch_size = 8
+Overriding: gradient_accumulation_steps = 1
+Overriding: max_iters = 500
+Overriding: eval_interval = 100
+Overriding: log_interval = 25
+Overriding: compile = False
+Overriding: wandb_log = False
+Overriding: learning_rate = 0.0006
+Overriding: decay_lr = True
+Overriding: warmup_iters = 100
+Overriding: lr_decay_iters = 500
+Overriding: min_lr = 6e-05
+Overriding: out_dir = out-exp-3.6-cosine
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 123.59M
+num decayed parameter tensors: 50, with 124,354,560 parameters
+num non-decayed parameter tensors: 25, with 19,200 parameters
+using fused AdamW: True
+step 0: train loss 10.9887, val loss 10.9915
+iter 0: loss 10.9840, time 5048.65ms, mfu -100.00%
+iter 25: loss 8.2479, time 31.00ms, mfu 72.39%
+iter 50: loss 7.1883, time 29.88ms, mfu 72.67%
+iter 75: loss 6.9400, time 29.40ms, mfu 73.03%
+step 100: train loss 6.8702, val loss 6.8644
+saving latest checkpoint to out-exp-3.6-cosine/ckpt.pt
+new best val loss 6.8644 — saving out-exp-3.6-cosine/ckpt_best.pt
+iter 100: loss 6.8886, time 11014.37ms, mfu 65.75%
+iter 125: loss 6.6419, time 29.69ms, mfu 66.73%
+iter 150: loss 6.7046, time 30.69ms, mfu 67.37%
+iter 175: loss 6.3935, time 28.86ms, mfu 68.41%
+step 200: train loss 6.5591, val loss 6.5611
+saving latest checkpoint to out-exp-3.6-cosine/ckpt.pt
+new best val loss 6.5611 — saving out-exp-3.6-cosine/ckpt_best.pt
+iter 200: loss 6.7228, time 9993.38ms, mfu 61.59%
+iter 225: loss 6.6357, time 29.51ms, mfu 63.04%
+iter 250: loss 6.4954, time 30.66ms, mfu 64.06%
+iter 275: loss 6.3853, time 30.04ms, mfu 65.12%
+step 300: train loss 6.3632, val loss 6.4045
+saving latest checkpoint to out-exp-3.6-cosine/ckpt.pt
+new best val loss 6.4045 — saving out-exp-3.6-cosine/ckpt_best.pt
+iter 300: loss 6.5205, time 10510.02ms, mfu 58.63%
+iter 325: loss 6.1667, time 29.54ms, mfu 60.36%
+iter 350: loss 6.1761, time 29.71ms, mfu 61.88%
+iter 375: loss 5.8261, time 30.07ms, mfu 63.16%
+step 400: train loss 6.2790, val loss 6.2929
+saving latest checkpoint to out-exp-3.6-cosine/ckpt.pt
+new best val loss 6.2929 — saving out-exp-3.6-cosine/ckpt_best.pt
+iter 400: loss 6.4425, time 10253.16ms, mfu 56.86%
+iter 425: loss 6.6749, time 31.64ms, mfu 58.27%
+iter 450: loss 6.2969, time 28.73ms, mfu 60.26%
+iter 475: loss 6.2371, time 28.71ms, mfu 62.05%
+step 500: train loss 6.1908, val loss 6.2238
+saving latest checkpoint to out-exp-3.6-cosine/ckpt.pt
+new best val loss 6.2238 — saving out-exp-3.6-cosine/ckpt_best.pt
+iter 500: loss 6.3196, time 10473.82ms, mfu 55.86%
